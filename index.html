@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>極限・強制起床アラーム 🔥</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="container">
+    <h1 class="title">絶対に目が覚める<br><span class="highlight">爆音アラーム</span></h1>
+    
+    <div class="clock">
+      <div id="current-time">00:00:00</div>
+    </div>
+
+    <div class="alarm-controls" id="setup-panel">
+      <h2>アラーム時間を設定</h2>
+      <input type="time" id="alarm-time" required />
+      <button id="set-btn" class="btn primary-btn">アラームをセット</button>
+      <p id="status-msg" class="status-msg">アラームはセットされていません</p>
+    </div>
+
+    <div class="ringing-panel hidden" id="ringing-panel">
+      <h2 class="warning-text">WAKE UP WAKE UP WAKE UP!!!</h2>
+      <p>スヌーズ回数: <span id="snooze-count">0</span>回 (音量: 爆音モード)</p>
+      <div class="action-buttons">
+        <button id="snooze-btn" class="btn warning-btn">スヌーズ (あと5分)</button>
+        <button id="stop-btn" class="btn danger-btn">完全に止める</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

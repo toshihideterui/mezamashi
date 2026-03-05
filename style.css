@@ -1,0 +1,188 @@
+:root {
+  --primary-yellow: #FFFF00;
+  --bg-color: #ffcc00;
+  --text-dark: #111;
+  --action-color: #ff3300;
+  --button-hover: #cc0000;
+}
+
+body {
+  font-family: 'Arial Black', Impact, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-dark);
+  margin: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  transition: all 0.3s ease;
+  overflow: hidden;
+}
+
+/* 爆発的なフラッシュアニメーション（アラーム作動時） */
+@keyframes flash-bg {
+  0% { background-color: #ffff00; color: #000; }
+  25% { background-color: #ff0000; color: #fff; }
+  50% { background-color: #000000; color: #ff0000; }
+  75% { background-color: #ffcc00; color: #000; }
+  100% { background-color: #ffff00; color: #000; }
+}
+
+body.ringing {
+  animation: flash-bg 0.2s infinite; /* 超高速フラッシュ */
+  transform: scale(1.02); /* 画面全体を揺らすために少し拡大 */
+}
+
+@keyframes shake-screen {
+  0% { transform: translate(2px, 2px) rotate(0deg); }
+  10% { transform: translate(-2px, -3px) rotate(-1deg); }
+  20% { transform: translate(-4px, 0px) rotate(1deg); }
+  30% { transform: translate(4px, 3px) rotate(0deg); }
+  40% { transform: translate(2px, -2px) rotate(1deg); }
+  50% { transform: translate(-2px, 3px) rotate(-1deg); }
+  60% { transform: translate(-4px, 2px) rotate(0deg); }
+  70% { transform: translate(4px, 2px) rotate(-1deg); }
+  80% { transform: translate(-2px, -2px) rotate(1deg); }
+  90% { transform: translate(2px, 3px) rotate(0deg); }
+  100% { transform: translate(2px, -3px) rotate(-1deg); }
+}
+
+body.ringing .container {
+  animation: shake-screen 0.1s infinite;
+}
+
+.container {
+  background: rgba(255, 255, 255, 0.9);
+  padding: 40px;
+  border-radius: 20px;
+  box-shadow: 10px 10px 0px #000;
+  text-align: center;
+  max-width: 500px;
+  width: 90%;
+  border: 4px solid #000;
+}
+
+.title {
+  font-size: 2.5rem;
+  margin-top: 0;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+  letter-spacing: -1px;
+}
+
+.title .highlight {
+  color: #ff0000;
+  font-size: 3rem;
+  text-shadow: 2px 2px 0 #000;
+}
+
+#current-time {
+  font-size: 5rem;
+  font-variant-numeric: tabular-nums;
+  font-family: monospace;
+  font-weight: bold;
+  background: #000;
+  color: #00ff00;
+  padding: 10px;
+  border-radius: 10px;
+  margin-bottom: 30px;
+  box-shadow: inset 0 0 10px #00ff00;
+  border: 4px solid #555;
+}
+
+/* コントロールパネル領域 */
+.alarm-controls {
+  margin-top: 20px;
+}
+
+input[type="time"] {
+  font-size: 2rem;
+  padding: 10px;
+  font-weight: bold;
+  border: 3px solid #000;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.btn {
+  font-family: inherit;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding: 15px 25px;
+  border: 3px solid #000;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: transform 0.1s, box-shadow 0.1s;
+  box-shadow: 4px 4px 0px #000;
+  width: 100%;
+  margin-bottom: 15px;
+}
+
+.btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 0px 0px 0px #000;
+}
+
+.primary-btn {
+  background-color: var(--action-color);
+  color: white;
+}
+
+.primary-btn:hover {
+  background-color: var(--button-hover);
+}
+
+.warning-btn {
+  background-color: #ff9900;
+  color: #000;
+  margin-top: 20px;
+}
+
+.danger-btn {
+  background-color: #cc0000;
+  color: white;
+}
+
+.status-msg {
+  font-size: 1.2rem;
+  font-weight: bold;
+  color: #555;
+  margin-top: 10px;
+}
+
+.status-msg.active {
+  color: #cc0000;
+  animation: pulse-text 1s infinite alternate;
+}
+
+@keyframes pulse-text {
+  from { opacity: 1; }
+  to { opacity: 0.5; }
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* アラーム鳴動中のパネル */
+.ringing-panel {
+  background: #ff0000;
+  padding: 20px;
+  border: 5px dashed #ffff00;
+  border-radius: 10px;
+  color: white;
+}
+
+.warning-text {
+  font-size: 2.5rem;
+  margin: 0 0 10px 0;
+  animation: zoom-text 0.3s infinite alternate;
+}
+
+@keyframes zoom-text {
+  0% { transform: scale(1); }
+  100% { transform: scale(1.1); }
+}
